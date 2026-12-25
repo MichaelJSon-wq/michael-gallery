@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Gallery</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #c0c0c0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.album {
+  background: #111;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.album:hover {
+  transform: scale(1.05);
+  background: #222;
+}
+
+.album img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.album p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+#player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  padding: 15px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+audio {
+  width: 90%;
+}
+</style>
+</head>
+<body>
+
+<h1>MICHAEL GALLERY</h1>
+
+<div class="gallery">
+  <div class="album" onclick="playSong('offthewall.mp3')">
+    <img src="offthewall.jpg" alt="Off The Wall">
+    <p>Off The Wall</p>
+  </div>
+
+  <div class="album" onclick="playSong('thriller.mp3')">
+    <img src="thriller.jpg" alt="Thriller">
+    <p>Thriller</p>
+  </div>
+
+  <div class="album" onclick="playSong('bad.mp3')">
+    <img src="bad.jpg" alt="Bad">
+    <p>Bad</p>
+  </div>
+
+  <div class="album" onclick="playSong('dangerous.mp3')">
+    <img src="dangerous.jpg" alt="Dangerous">
+    <p>Dangerous</p>
+  </div>
+
+  <div class="album" onclick="playSong('history.mp3')">
+    <img src="history.jpg" alt="HIStory">
+    <p>HIStory</p>
+  </div>
+
+  <div class="album" onclick="playSong('bloodonthedancefloor.mp3')">
+    <img src="bloodonthedancefloor.jpg" alt="Blood On The Dance Floor">
+    <p>Blood On The Dance Floor</p>
+  </div>
+
+  <div class="album" onclick="playSong('invincible.mp3')">
+    <img src="invincible.jpg" alt="Invincible">
+    <p>Invincible</p>
+  </div>
+
+  <div class="album" onclick="playSong('thisisit.mp3')">
+    <img src="thisisit.jpg" alt="This Is It">
+    <p>This Is It</p>
+  </div>
+
+  <div class="album" onclick="playSong('michael.mp3')">
+    <img src="michael.jpg" alt="Michael">
+    <p>Michael</p>
+  </div>
+
+  <div class="album" onclick="playSong('xscape.mp3')">
+    <img src="xscape.jpg" alt="Xscape">
+    <p>Xscape</p>
+  </div>
+</div>
+
+<div id="player">
+  <audio id="audio" controls autoplay>
+</div>
+
+<script>
+function playSong(song) {
+  const audio = document.getElementById("audio");
+  const player = document.getElementById("player");
+  audio.src = song;
+  player.style.display = "flex";
+}
+</script>
+
+</body>
+</html>

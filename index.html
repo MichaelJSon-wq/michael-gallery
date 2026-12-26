@@ -32,6 +32,20 @@
     margin-top: 8px;
     font-size: 14px;
   }
+
+  #player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  audio {
+    width: 100%;
+  }
 </style>
 </head>
 <body>
@@ -51,8 +65,18 @@
   </div>
 
   <div class="album">
-    <img src="Michael (2010).jpeg" alt="Michael">
-    <p>Michael</p>
+    <img src="Michael Jackson bad cover.jpeg" alt="Bad">
+    <p>Bad</p>
+  </div>
+
+  <div class="album">
+    <img src="Michael Jackson Dangerous Album Cover.jpeg" alt="Dangerous">
+    <p>Dangerous</p>
+  </div>
+
+  <div class="album">
+    <img src="📸 1750x1750.jpeg" alt="HIStory">
+    <p>HIStory</p>
   </div>
 
   <div class="album">
@@ -70,27 +94,36 @@
     <p>This Is It</p>
   </div>
 
+  <div class="album" data-audio="michael.mp3">
+    <img src="Michael (2010).jpeg" alt="Michael">
+    <p>Michael</p>
+  </div>
+
   <div class="album">
     <img src="Michael Jackson - Xscape (USCD2014).jpeg" alt="Xscape">
     <p>Xscape</p>
   </div>
 
-  <div class="album">
-    <img src="Michael Jackson Dangerous Album Cover.jpeg" alt="Dangerous">
-    <p>Dangerous</p>
-  </div>
-
-  <div class="album">
-    <img src="Michael Jackson bad cover.jpeg" alt="Bad">
-    <p>Bad</p>
-  </div>
-
-  <div class="album">
-    <img src="📸 1750x1750.jpeg" alt="HIStory">
-    <p>HIStory</p>
-  </div>
-
 </div>
+
+<div id="player">
+  <audio id="audio" controls>
+</div>
+
+<script>
+  const albums = document.querySelectorAll(".album");
+  const audio = document.getElementById("audio");
+
+  albums.forEach(album => {
+    album.addEventListener("click", () => {
+      const song = album.getAttribute("data-audio");
+      if (song) {
+        audio.src = song;
+        audio.play();
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
